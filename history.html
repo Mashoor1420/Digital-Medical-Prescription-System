@@ -1,0 +1,75 @@
+{% extends "medicalshop/base_shop.html" %}
+
+{% block title %}Dispense History{% endblock %}
+
+{% block page_title %}Dispense History{% endblock %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h3 class="mb-4">
+
+        Dispense History
+
+    </h3>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+        <tr>
+
+            <th>History ID</th>
+            <th>Patient</th>
+            <th>Medicine</th>
+            <th>Quantity Dispensed</th>
+            <th>Date</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% if history %}
+
+            {% for h in history %}
+
+            <tr>
+
+                <td>{{ h.history_id }}</td>
+
+                <td>{{ h.patient_name }}</td>
+
+                <td>{{ h.medicine_name }}</td>
+
+                <td>{{ h.dispensed_quantity }}</td>
+
+                <td>{{ h.dispensed_date }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="5" class="text-center">
+
+                    No dispense history found.
+
+                </td>
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

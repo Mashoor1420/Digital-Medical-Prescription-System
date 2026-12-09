@@ -1,0 +1,96 @@
+{% extends "doctor/base_doctor.html" %}
+
+{% block title %}Add Medicine{% endblock %}
+
+{% block page_title %}Add Medicine{% endblock %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h3 class="mb-4">
+
+        Add Medicine
+
+    </h3>
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Medicine Name
+
+            </label>
+
+            <input
+                type="text"
+                name="medicine_name"
+                class="form-control"
+                required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Dosage
+
+            </label>
+
+            <input
+                type="text"
+                name="dosage"
+                class="form-control"
+                placeholder="Example: 1 Tablet Twice Daily"
+                required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Quantity Prescribed
+
+            </label>
+
+            <input
+                type="number"
+                name="quantity"
+                min="1"
+                class="form-control"
+                required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Instructions
+
+            </label>
+
+            <textarea
+                name="instructions"
+                class="form-control"
+                rows="3"
+                placeholder="After food, before food, etc."
+                required></textarea>
+
+        </div>
+
+        <button class="btn btn-success">
+
+            Save Medicine
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Medical Prescription System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body class="login-body">
+
+
+<div class="login-page">
+
+
+    <!-- ==========================================
+         LEFT PANEL
+         ========================================== -->
+
+    <div class="login-left">
+
+        <div class="overlay">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+            <h1>
+                Digital Medical<br>
+                Prescription System
+            </h1>
+
+            <p>
+                Secure • Smart • Paperless Healthcare
+            </p>
+
+
+            <div class="features">
+
+                <div>
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                    Doctors
+
+                </div>
+
+
+                <div>
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Patients
+
+                </div>
+
+
+                <div>
+
+                    <i class="fa-solid fa-store"></i>
+
+                    Medical Shops
+
+                </div>
+
+
+                <div>
+
+                    <i class="fa-solid fa-file-prescription"></i>
+
+                    Digital Prescriptions
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         RIGHT PANEL
+         ========================================== -->
+
+    <div class="login-right">
+
+        <div class="login-card">
+
+
+            <h2>
+                Welcome Back
+            </h2>
+
+
+            <p class="subtitle">
+
+                Sign in to continue
+
+            </p>
+
+
+
+            <!-- LOGIN FORM -->
+
+            <form method="POST">
+
+
+                <label>
+                    Login As
+                </label>
+
+
+                <select
+                    name="role"
+                    id="roleSelect">
+
+
+                    <option>
+                        Admin
+                    </option>
+
+
+                    <option>
+                        Doctor
+                    </option>
+
+
+                    <option>
+                        Medical Shop
+                    </option>
+
+
+                    <option>
+                        Patient
+                    </option>
+
+
+                </select>
+
+
+
+                <label>
+                    Username
+                </label>
+
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter Username"
+                    required>
+
+
+
+                <label>
+                    Password
+                </label>
+
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter Password"
+                    required>
+
+
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    Login
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- ==========================================
+                 MEDICAL SHOP SIGNUP
+                 ========================================== -->
+
+            <div
+                id="medicalShopSignup"
+                style="display:none; margin-top:15px;">
+
+
+                <a
+                    href="/medicalshop/signup"
+                    style="
+                        display:block;
+                        width:100%;
+                        padding:15px;
+                        text-align:center;
+                        text-decoration:none;
+                        border:1px solid #16A34A;
+                        color:#16A34A;
+                        border-radius:10px;
+                        box-sizing:border-box;
+                        font-size:16px;
+                        font-weight:600;
+                    ">
+
+
+                    <i class="fa-solid fa-store"></i>
+
+                    Register Your Medical Shop
+
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages() %}
+
+                {% if messages %}
+
+                    <div class="error">
+
+                        {{ messages[0] }}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ==========================================
+     SHOW SIGNUP ONLY FOR MEDICAL SHOP
+     ========================================== -->
+
+<script>
+
+    const roleSelect =
+        document.getElementById("roleSelect");
+
+
+    const medicalShopSignup =
+        document.getElementById("medicalShopSignup");
+
+
+    function updateMedicalShopSignup() {
+
+        if (roleSelect.value === "Medical Shop") {
+
+            medicalShopSignup.style.display = "block";
+
+        } else {
+
+            medicalShopSignup.style.display = "none";
+
+        }
+
+    }
+
+
+    roleSelect.addEventListener(
+        "change",
+        updateMedicalShopSignup
+    );
+
+
+    updateMedicalShopSignup();
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,227 @@
+{% extends "patient/base_patient.html" %}
+
+{% block title %}Find Medicines Near Me{% endblock %}
+
+{% block page_title %}Find Medicines Near Me{% endblock %}
+
+{% block content %}
+
+<div class="card shadow mb-4">
+
+    <div class="card-body">
+
+        <h3 class="mb-3">
+            <i class="fa-solid fa-location-dot"></i>
+            Find Medicines Near Me
+        </h3>
+
+        <p class="text-muted">
+            Select your city to find medical shops that have your prescribed medicines.
+        </p>
+
+        <form method="POST">
+
+            <div class="row">
+
+                <div class="col-md-8">
+
+                    <label class="form-label">
+                        Select City
+                    </label>
+
+                    <select name="city" class="form-select" required>
+
+                        <option value="">Select City</option>
+
+                        {% for city in cities %}
+
+                        <option value="{{ city.city }}">
+
+                            {{ city.city }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4 d-flex align-items-end">
+
+                    <button type="submit"
+                            class="btn btn-success w-100">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% if shops %}
+
+<h3 class="mb-4">
+
+    <i class="fa-solid fa-store"></i>
+
+    Available Medical Shops
+
+</h3>
+
+<div class="row">
+
+{% for s in shops %}
+
+<div class="col-lg-6 mb-4">
+
+    <div class="card shadow h-100">
+
+        <div class="card-body">
+
+            <h4>
+
+                <i class="fa-solid fa-store"></i>
+
+                {{ s.shop.shop_name }}
+
+            </h4>
+
+            <p class="text-muted mb-2">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                {{ s.shop.city }}
+
+            </p>
+
+            <p>
+
+                <i class="fa-solid fa-phone"></i>
+
+                {{ s.shop.phone }}
+
+            </p>
+
+            <p>
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                {{ s.shop.address }}
+
+            </p>
+
+            <hr>
+
+            <h5 class="text-success">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Available Medicines
+
+            </h5>
+
+            {% if s.available %}
+
+            <ul class="list-group mb-3">
+
+                {% for medicine in s.available %}
+
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+
+                    <span>
+
+                        ✅ {{ medicine.name }}
+
+                    </span>
+
+                    <span class="badge bg-success">
+
+                        Stock : {{ medicine.stock }}
+
+                    </span>
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <div class="alert alert-warning">
+
+                No prescribed medicines available.
+
+            </div>
+
+            {% endif %}
+
+            {% if s.unavailable %}
+
+            <h5 class="text-danger">
+
+                <i class="fa-solid fa-circle-xmark"></i>
+
+                Unavailable Medicines
+
+            </h5>
+
+            <ul class="list-group">
+
+                {% for medicine in s.unavailable %}
+
+                <li class="list-group-item">
+
+                    ❌ {{ medicine }}
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <div class="alert alert-success mt-3 mb-0">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                All prescribed medicines are available at this medical shop.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% elif request.method == "POST" %}
+
+<div class="alert alert-danger">
+
+    <i class="fa-solid fa-circle-exclamation"></i>
+
+    No medical shops found in the selected city.
+
+</div>
+
+{% endif %}
+
+{% endblock %}

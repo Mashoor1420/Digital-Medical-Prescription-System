@@ -1,0 +1,87 @@
+{% extends "medicalshop/base_shop.html" %}
+
+{% block title %}Pending Prescriptions{% endblock %}
+
+{% block page_title %}Pending Prescriptions{% endblock %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h3 class="mb-4">
+
+        Pending Prescriptions
+
+    </h3>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+        <tr>
+
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% if prescriptions %}
+
+            {% for p in prescriptions %}
+
+            <tr>
+
+                <td>{{ p.prescription_id }}</td>
+
+                <td>{{ p.patient_name }}</td>
+
+                <td>{{ p.doctor_name }}</td>
+
+                <td>{{ p.prescription_date }}</td>
+
+                <td>{{ p.status }}</td>
+
+                <td>
+
+                    <a href="/medicalshop/dispense/{{ p.prescription_id }}"
+                       class="btn btn-success btn-sm">
+
+                        Dispense
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="6" class="text-center">
+
+                    No pending prescriptions.
+
+                </td>
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

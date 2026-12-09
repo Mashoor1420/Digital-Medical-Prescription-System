@@ -1,0 +1,106 @@
+{% extends "medicalshop/base_shop.html" %}
+
+{% block title %}Scan QR Code{% endblock %}
+
+{% block page_title %}Scan Patient QR Code{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-lg border-0 p-4">
+
+    <div class="text-center">
+
+        <h3 class="mb-3">
+
+            <i class="fa-solid fa-qrcode"></i>
+
+            Scan Patient QR Code
+
+        </h3>
+
+        <p class="text-muted">
+
+            Point your camera towards the patient's QR code.
+
+        </p>
+
+    </div>
+
+    <!-- QR Scanner -->
+    <div id="reader"
+         style="width:500px;max-width:100%;margin:auto;">
+    </div>
+
+    <!-- Verification Animation -->
+    <div id="verification-card"
+         class="text-center py-5"
+         style="display:none;">
+
+        <i class="fa-solid fa-circle-check text-success"
+           style="font-size:90px;"></i>
+
+        <h2 class="mt-4">
+
+            Prescription Verified
+
+        </h2>
+
+        <p class="text-muted">
+
+            Opening prescription...
+
+        </p>
+
+        <div class="spinner-border text-dark mt-3"></div>
+
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+
+let html5QrcodeScanner;
+
+function onScanSuccess(decodedText){
+
+    // Stop Scanner
+    html5QrcodeScanner.clear();
+
+    // Hide Camera
+    document.getElementById("reader").style.display="none";
+
+    // Show Verification Screen
+    document.getElementById("verification-card").style.display="block";
+
+    // Redirect after 2 seconds
+    setTimeout(function(){
+
+        window.location.href = decodedText;
+
+    },2000);
+
+}
+
+html5QrcodeScanner = new Html5QrcodeScanner(
+
+    "reader",
+
+    {
+
+        fps:10,
+
+        qrbox:250
+
+    },
+
+    false
+
+);
+
+html5QrcodeScanner.render(onScanSuccess);
+
+</script>
+
+{% endblock %}

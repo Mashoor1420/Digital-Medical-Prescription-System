@@ -1,0 +1,209 @@
+{% extends "patient/base_patient.html" %}
+
+{% block title %}My Prescriptions{% endblock %}
+
+{% block page_title %}My Prescriptions{% endblock %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <h3 class="mb-4">
+
+            <i class="fa-solid fa-file-prescription"></i>
+
+            My Prescriptions
+
+        </h3>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Doctor</th>
+
+                        <th>Diagnosis</th>
+
+                        <th>Date</th>
+
+                        <th>Status</th>
+
+                        <th width="320">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% if prescriptions %}
+
+                    {% for p in prescriptions %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ p.prescription_id }}
+
+                        </td>
+
+                        <td>
+
+                            {{ p.doctor_name }}
+
+                        </td>
+
+                        <td>
+
+                            {{ p.diagnosis }}
+
+                        </td>
+
+                        <td>
+
+                            {{ p.prescription_date }}
+
+                        </td>
+
+                        <td>
+
+                            {% if p.status == "Completed" %}
+
+                                <span class="badge bg-success">
+
+                                    Completed
+
+                                </span>
+
+                            {% elif p.status == "Pending" %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    Pending
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-primary">
+
+                                    {{ p.status }}
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <!-- View Prescription -->
+
+                            <a href="{{ url_for(
+                                'patient.view_prescription',
+                                prescription_id=p.prescription_id
+                            ) }}"
+                               class="btn btn-primary btn-sm mb-1">
+
+                                <i class="fas fa-eye"></i>
+
+                                View
+
+                            </a>
+
+
+                            <!-- Download PDF -->
+
+                            <a href="{{ url_for(
+                                'patient.download_prescription',
+                                prescription_id=p.prescription_id
+                            ) }}"
+                               class="btn btn-danger btn-sm mb-1">
+
+                                <i class="fas fa-file-pdf"></i>
+
+                                PDF
+
+                            </a>
+
+
+                            {% if p.qr_code %}
+
+                                <!-- View QR -->
+
+                                <a href="{{ url_for(
+                                    'static',
+                                    filename=p.qr_code
+                                    .replace('static/', '')
+                                    .replace('\\', '/')
+                                ) }}"
+                                   target="_blank"
+                                   class="btn btn-dark btn-sm mb-1">
+
+                                    <i class="fas fa-qrcode"></i>
+
+                                    View QR
+
+                                </a>
+
+
+                                <!-- Download QR -->
+
+                                <a href="{{ url_for(
+                                    'static',
+                                    filename=p.qr_code
+                                    .replace('static/', '')
+                                    .replace('\\', '/')
+                                ) }}"
+                                   download
+                                   class="btn btn-success btn-sm mb-1">
+
+                                    <i class="fas fa-download"></i>
+
+                                    QR
+
+                                </a>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="6"
+                            class="text-center">
+
+                            No prescriptions found.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

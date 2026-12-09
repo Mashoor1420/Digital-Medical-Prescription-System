@@ -1,0 +1,214 @@
+{% extends "patient/base_patient.html" %}
+
+{% block title %}Prescription Details{% endblock %}
+
+{% block page_title %}Prescription Details{% endblock %}
+
+{% block content %}
+
+<div class="card shadow mb-4">
+
+    <div class="card-body">
+
+        <h3 class="mb-3">
+
+            Prescription #{{ prescription.prescription_id }}
+
+        </h3>
+
+        <hr>
+
+        <p>
+
+            <strong>Doctor :</strong>
+
+            {{ prescription.doctor_name }}
+
+        </p>
+
+        <p>
+
+            <strong>Diagnosis :</strong>
+
+            {{ prescription.diagnosis }}
+
+        </p>
+
+        <p>
+
+            <strong>General Instructions :</strong>
+
+        </p>
+
+        <div class="alert alert-info">
+
+            {{ prescription.instructions }}
+
+        </div>
+
+        <p>
+
+            <strong>Date :</strong>
+
+            {{ prescription.prescription_date }}
+
+        </p>
+
+        <p>
+
+            <strong>Status :</strong>
+
+            {% if prescription.status == "Completed" %}
+
+                <span class="badge bg-success">
+
+                    Completed
+
+                </span>
+
+            {% elif prescription.status == "Pending" %}
+
+                <span class="badge bg-warning text-dark">
+
+                    Pending
+
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-primary">
+
+                    {{ prescription.status }}
+
+                </span>
+
+            {% endif %}
+
+        </p>
+
+        <hr>
+
+        <a href="{{ url_for('patient.find_medicines', prescription_id=prescription.prescription_id) }}"
+           class="btn btn-success">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            Find Medicines Near Me
+
+        </a>
+
+    </div>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">
+
+            Medicines
+
+        </h4>
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Medicine</th>
+
+                    <th>Dosage</th>
+
+                    <th>Prescribed</th>
+
+                    <th>Dispensed</th>
+
+                    <th>Remaining</th>
+
+                    <th>Instructions</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% if medicines %}
+
+                {% for m in medicines %}
+
+                <tr>
+
+                    <td>{{ m.medicine_name }}</td>
+
+                    <td>{{ m.dosage }}</td>
+
+                    <td>{{ m.quantity_prescribed }}</td>
+
+                    <td>{{ m.quantity_dispensed }}</td>
+
+                    <td>{{ m.remaining_quantity }}</td>
+
+                    <td>{{ m.instructions }}</td>
+
+                    <td>
+
+                        {% if m.status == "Completed" %}
+
+                            <span class="badge bg-success">
+
+                                Completed
+
+                            </span>
+
+                        {% elif m.status == "Partially Dispensed" %}
+
+                            <span class="badge bg-primary">
+
+                                Partially Dispensed
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                Pending
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="7" class="text-center">
+
+                        No medicines found.
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

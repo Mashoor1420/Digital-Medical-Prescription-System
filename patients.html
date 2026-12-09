@@ -1,0 +1,65 @@
+{% extends "doctor/base_doctor.html" %}
+
+{% block title %}My Patients{% endblock %}
+
+{% block page_title %}My Patients{% endblock %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h3 class="mb-4">My Patients</h3>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Phone</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% if patients %}
+
+            {% for p in patients %}
+
+            <tr>
+
+                <td>{{ p.patient_id }}</td>
+                <td>{{ p.patient_name }}</td>
+                <td>{{ p.age }}</td>
+                <td>{{ p.gender }}</td>
+                <td>{{ p.phone }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="5" class="text-center">
+
+                    No patients found.
+
+                </td>
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Doctor{% endblock %}
+
+{% block page_title %}Edit Doctor{% endblock %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h3 class="mb-4">Edit Doctor</h3>
+
+    <form method="POST">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label>Name</label>
+                <input
+                    type="text"
+                    name="doctor_name"
+                    class="form-control"
+                    value="{{ doctor.doctor_name }}"
+                    required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Specialization</label>
+                <input
+                    type="text"
+                    name="specialization"
+                    class="form-control"
+                    value="{{ doctor.specialization }}"
+                    required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Phone</label>
+                <input
+                    type="text"
+                    name="phone"
+                    class="form-control"
+                    value="{{ doctor.phone }}"
+                    required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    value="{{ doctor.email }}"
+                    required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    value="{{ doctor.username }}"
+                    required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Password</label>
+                <input
+                    type="text"
+                    name="password"
+                    class="form-control"
+                    value="{{ doctor.password }}"
+                    required>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary">
+            Update Doctor
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

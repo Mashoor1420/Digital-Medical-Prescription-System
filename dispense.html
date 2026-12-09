@@ -1,0 +1,80 @@
+{% extends "medicalshop/base_shop.html" %}
+
+{% block title %}Dispense Medicines{% endblock %}
+
+{% block page_title %}Dispense Medicines{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-4">
+    Medicines for Prescription #{{ prescription_id }}
+</h3>
+
+{% for m in medicines %}
+
+<div class="card shadow p-3 mb-3">
+
+    <h5>{{ m.medicine_name }}</h5>
+
+    <p><strong>Patient:</strong> {{ m.patient_name }}</p>
+
+    <p><strong>Dosage:</strong> {{ m.dosage }}</p>
+
+    <p><strong>Prescribed:</strong> {{ m.quantity_prescribed }}</p>
+
+    <p><strong>Dispensed:</strong> {{ m.quantity_dispensed }}</p>
+
+    <p><strong>Remaining:</strong> {{ m.remaining_quantity }}</p>
+
+    <p><strong>Status:</strong> {{ m.status }}</p>
+
+    {% if m.remaining_quantity > 0 %}
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="medicine_id"
+               value="{{ m.medicine_id }}">
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <input
+                    type="number"
+                    name="dispense_quantity"
+                    class="form-control"
+                    min="1"
+                    max="{{ m.remaining_quantity }}"
+                    placeholder="Quantity to dispense"
+                    required>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <button class="btn btn-success">
+
+                    Dispense
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    {% else %}
+
+    <span class="badge bg-success">
+        Fully Dispensed
+    </span>
+
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+{% endblock %}
